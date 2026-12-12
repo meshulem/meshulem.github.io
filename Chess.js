@@ -1073,7 +1073,11 @@ function CantJump(y,x){
 }
 
 function changeThing(thing){
-   var script = document.getElementById("script");
+   
+   var main = document.getElementById("main");
+   var script = document.createElement('script');
+   script.type = 'text/javascript';
+   
    switch (thing) {
       case "chess":
          //nothing happens
@@ -1084,10 +1088,9 @@ function changeThing(thing){
       case "calc":
          script.src = "calc.js"
    }
+
+   main.appendChild(script);
 }
-
-
-
 
 
 
