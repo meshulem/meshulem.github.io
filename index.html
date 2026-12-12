@@ -16,8 +16,6 @@
       <button onclick="changeThing('physics')">Physics</button>
       
       <button onclick="changeThing('calc')">Calculator</button>
-      
-      <iframe id ="iframe" src="clock.html" height = "300" width="300" style="border: none;" title="Thing"></iframe>
 
       <script>
         function changeThing(thing){
@@ -40,16 +38,11 @@
                  break;
            }
         }
-
-        function windowResized() {
-            var width = document.getElementById('main').offsetWidth;
-            var height = document.getElementById('main').offsetheight;
-
-            document.getElementById('iframe').width = width;
-            document.getElementById('iframe').height = height;
-        }
-
       </script>      
+
+      <div>
+        <iframe id ="iframe" src="clock.html" style="border: none;" title="Thing"></iframe>
+      </div>
     </main>
   </body>
 </html>
