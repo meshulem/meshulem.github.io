@@ -16,7 +16,9 @@
         <button onclick="changeThing('physics')">Physics</button>
         
         <button onclick="changeThing('calc')">Calculator</button>
-  
+    
+        <iframe id ="iframe" src="clock.html" style="flex: 1; width: 100%; border: none; background-color: rgb(30, 112, 115);"></iframe>
+
         <script>
           function changeThing(thing){
              var iframe = document.getElementById('iframe');
@@ -38,8 +40,7 @@
                    break;
              }
           }
-        </script>      
-        <iframe id ="iframe" src="clock.html" style="flex: 1; width: 100%; border: none; background-color: rgb(30, 112, 115);"></iframe>
+        </script>  
       </div>
     </main>
   </body>
