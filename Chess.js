@@ -1073,18 +1073,17 @@ function CantJump(y,x){
 }
 
 function changeThing(thing){
-   print("debug")
-   /*var script = document.getElementById("script");
+   var script = document.getElementById("script");
    switch (thing) {
       case "chess":
-         var i = 1+1;
+         //nothing happens
       case "tetris":
          script.src = "tetris.js"
       case "physics":
          script.src = "physics.js"
       case "calc":
          script.src = "calc.js"
-   }*/
+   }
 }
 
 
