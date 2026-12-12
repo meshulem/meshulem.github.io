@@ -1074,18 +1074,21 @@ function CantJump(y,x){
 
 function changeThing(thing){
    
-   var main = document.getElementById("main");
+   var main = document.getElementById('main');
    var script = document.createElement('script');
    script.type = 'text/javascript';
    print(thing)
    switch (thing) {
-      case "chess":
+      case 'chess':
          //nothing happens
-      case "tetris":
+      case 'tetris':
+         print(1)
          script.src = "tetris.js"
-      case "physics":
+      case 'physics':
+         print(2)
          script.src = "Physics.js"
-      case "calc":
+      case 'calc':
+         print(2)
          script.src = "calc.js"
    }
 
