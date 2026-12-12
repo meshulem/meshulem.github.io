@@ -6,41 +6,39 @@
   </head>
   <body style="margin: 0; overflow: hidden; height: 100%; width: 100%; background-color: rgb(30, 112, 115); ">
     <main id="main">
-
-      <button onclick="changeThing('clock')">Clock</button>
-      
-      <button onclick="changeThing('chess')">Chess</button>
-      
-      <button onclick="changeThing('tetris')">Tetris</button>
-      
-      <button onclick="changeThing('physics')">Physics</button>
-      
-      <button onclick="changeThing('calc')">Calculator</button>
-
-      <script>
-        function changeThing(thing){
-           var iframe = document.getElementById('iframe');
-           switch (thing) {
-              case 'clock':
-                 iframe.src = "clock.html";
-                 break;
-              case 'chess':
-                 iframe.src = "chess.html";
-                 break;
-              case 'tetris':
-                 iframe.src = "tetris.html";
-                 break;
-              case 'physics':
-                 iframe.src = "physics.html";
-                 break;
-              case 'calc':
-                 iframe.src = "calc.html"
-                 break;
-           }
-        }
-      </script>      
-
       <div>
+        <button onclick="changeThing('clock')">Clock</button>
+        
+        <button onclick="changeThing('chess')">Chess</button>
+        
+        <button onclick="changeThing('tetris')">Tetris</button>
+        
+        <button onclick="changeThing('physics')">Physics</button>
+        
+        <button onclick="changeThing('calc')">Calculator</button>
+  
+        <script>
+          function changeThing(thing){
+             var iframe = document.getElementById('iframe');
+             switch (thing) {
+                case 'clock':
+                   iframe.src = "clock.html";
+                   break;
+                case 'chess':
+                   iframe.src = "chess.html";
+                   break;
+                case 'tetris':
+                   iframe.src = "tetris.html";
+                   break;
+                case 'physics':
+                   iframe.src = "physics.html";
+                   break;
+                case 'calc':
+                   iframe.src = "calc.html"
+                   break;
+             }
+          }
+        </script>      
         <iframe id ="iframe" src="clock.html" style="border: none;" title="Thing"></iframe>
       </div>
     </main>
