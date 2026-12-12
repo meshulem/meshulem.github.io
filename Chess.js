@@ -1079,7 +1079,7 @@ function changeThing(thing){
    oldScript.remove();
    var newScript = document.createElement('script');
    newScript.type = 'text/javascript';
-   main.appendChild(script);
+   main.appendChild(newScript);
    
    switch (thing) {
       case 'clock':
