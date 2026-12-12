@@ -1075,25 +1075,31 @@ function CantJump(y,x){
 function changeThing(thing){
    
    var main = document.getElementById('main');
-   var script = document.createElement('script');
-   script.type = 'text/javascript';
-   print(thing)
+   var oldScript = document.getElementById('old script');
+   oldScript.remove();
+   var newScript = document.createElement('script');
+   newScript.type = 'text/javascript';
+   main.appendChild(script);
+   
    switch (thing) {
+      case 'clock':
+         newScript.src = "analogClock.js";
+         break;
       case 'chess':
-         //nothing happens
+         newScript.src = "chess.js";
          break;
       case 'tetris':
-         script.src = "tetris.js";
+         newScript.src = "tetris.js";
          break;
       case 'physics':
-         script.src = "Physics.js";
+         newScript.src = "Physics.js";
          break;
       case 'calc':
-         script.src = "calc.js"
+         newScript.src = "calc.js"
          break;
    }
-
-   main.appendChild(script);
+   
+   newScript.id = 'old script'
 }
 
 
