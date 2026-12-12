@@ -1077,7 +1077,7 @@ function changeThing(thing){
    var main = document.getElementById("main");
    var script = document.createElement('script');
    script.type = 'text/javascript';
-   
+   print(thing)
    switch (thing) {
       case "chess":
          //nothing happens
