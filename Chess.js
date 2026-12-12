@@ -1084,7 +1084,7 @@ function changeThing(thing){
       case "tetris":
          script.src = "tetris.js"
       case "physics":
-         script.src = "physics.js"
+         script.src = "Physics.js"
       case "calc":
          script.src = "calc.js"
    }
