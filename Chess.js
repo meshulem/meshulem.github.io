@@ -1072,6 +1072,20 @@ function CantJump(y,x){
    }
 }
 
+function changeThing(thing){
+   var script = document.getElementById("script");
+   switch (thing) {
+      case = "chess":
+         script.src = "Chess.js"
+      case = "tetris":
+         script.src = "tetris.js"
+      case = "physics":
+         script.src = "physics.js"
+      case = "calc":
+         script.src = "calc.js"
+   }
+}
+
 
 
 
