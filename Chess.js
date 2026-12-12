@@ -1072,35 +1072,4 @@ function CantJump(y,x){
    }
 }
 
-function changeThing(thing){
-   
-   var main = document.getElementById('main');
-   var oldScript = document.getElementById('old script');
-   oldScript.remove();
-   var newScript = document.createElement('script');
-   newScript.type = 'text/javascript';
-   main.appendChild(newScript);
-   
-   switch (thing) {
-      case 'clock':
-         newScript.src = "analogClock.js";
-         break;
-      case 'chess':
-         newScript.src = "chess.js";
-         break;
-      case 'tetris':
-         newScript.src = "tetris.js";
-         break;
-      case 'physics':
-         newScript.src = "Physics.js";
-         break;
-      case 'calc':
-         newScript.src = "calc.js"
-         break;
-   }
-   
-   newScript.id = 'old script'
-}
-
-
 
