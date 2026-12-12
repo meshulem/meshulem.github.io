@@ -1073,7 +1073,7 @@ function CantJump(y,x){
 }
 
 function changeThing(thing){
-   var script = document.getElementById("script");
+   //var script = document.getElementById("script");
    switch (thing) {
       case = "chess":
          var i = 1+1;
