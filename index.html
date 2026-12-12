@@ -4,9 +4,9 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.js"></script>
     <title> Things </title>
   </head>
-  <body style="margin: 0; overflow: hidden; height: 100%; width: 100%; background-color: rgb(30, 112, 115); ">
-    <main id="main">
-      <div style="margin: 0; overflow: hidden; height: 100%; width: 100%; background-color: rgb(30, 112, 115); ">
+  <body style="margin: 0; overflow: hidden; height: 100vh; width: 100vw; background-color: rgb(30, 112, 115);">
+    <main id="main" style=height: 100%; width: 100%;">
+      <div style="display: flex; flex-direction: column; height: 100%; width: 100%;">
         <button onclick="changeThing('clock')">Clock</button>
         
         <button onclick="changeThing('chess')">Chess</button>
@@ -39,7 +39,7 @@
              }
           }
         </script>      
-        <iframe id ="iframe" src="clock.html" style="margin: 0; overflow: hidden; height: 100%; width: 100%; background-color: rgb(30, 112, 115); "></iframe>
+        <iframe id ="iframe" src="clock.html" style="flex: 1; width: 100%; border: none; background-color: rgb(30, 112, 115);"></iframe>
       </div>
     </main>
   </body>
