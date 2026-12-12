@@ -1081,15 +1081,16 @@ function changeThing(thing){
    switch (thing) {
       case 'chess':
          //nothing happens
+         break;
       case 'tetris':
-         print(1)
-         script.src = "tetris.js"
+         script.src = "tetris.js";
+         break;
       case 'physics':
-         print(2)
-         script.src = "Physics.js"
+         script.src = "Physics.js";
+         break;
       case 'calc':
-         print(2)
          script.src = "calc.js"
+         break;
    }
 
    main.appendChild(script);
