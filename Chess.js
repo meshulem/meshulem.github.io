@@ -1076,7 +1076,7 @@ function changeThing(thing){
    var script = document.getElementById("script");
    switch (thing) {
       case = "chess":
-         script.src = "Chess.js"
+         var i = 1+1;
       case = "tetris":
          script.src = "tetris.js"
       case = "physics":
