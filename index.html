@@ -6,11 +6,14 @@
   </head>
   <body style="margin: 0; overflow: hidden; height: 100vh; width: 100vw; background-color: rgb(30, 112, 115);">
     <main id="main" style="height: 100%; width: 100%;">
+      
         <button onclick="changeThing('clock')">Clock</button>
         
         <button onclick="changeThing('chess')">Chess</button>
         
         <button onclick="changeThing('tetris')">Tetris</button>
+
+        <button onclick="changeThing('connect 4')">Calculator</button>
         
         <button onclick="changeThing('physics')">Physics</button>
         
@@ -28,6 +31,9 @@
                    break;
                 case 'tetris':
                    iframe.src = "tetris.html";
+                   break;
+                case 'connect 4':
+                   iframe.src = "connect4.html";
                    break;
                 case 'physics':
                    iframe.src = "physics.html";
