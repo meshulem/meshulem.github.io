@@ -186,7 +186,7 @@ function draw() {
    var squareCornerY;
 
 
-    //draws halo around board
+   //draws halo around board
    strokeWeight(size/35);
    stroke(50, 168, 82, 25);
    fill(50, 168, 82, 25);
@@ -258,7 +258,10 @@ function draw() {
 
 function mouseClicked() {
 
-   if (mouseX>(centerX-35*squareSize) && mouseX<(centerX+35*squareSize) && mouseY>(centerY-35*squareSize) && mouseY<(centerY+35*squareSize)){
+    //main board
+    if (mouseX>(centerX-35*squareSize) && mouseX<(centerX+35*squareSize) && mouseY>(centerY-35*squareSize) && mouseY<(centerY+35*squareSize)){
+
+        if (!squares.some(row => row.includes("l")) && autogame == true){ autogame = false; }
 
         mouseXInRelationToLeftSideOfBoard = mouseX - (centerX-35*squareSize);
         mouseYInRelationToBottomOfBoard = (centerY+35*squareSize) - mouseY;
@@ -267,9 +270,10 @@ function mouseClicked() {
         column = Math.floor(mouseXInRelationToLeftSideOfBoard/squareSize);
 
         if (squares[row][column] == "l"){ squares[row][column] ="d"; } else { squares[row][column] = "l"; }
-   }
+    }
 
-   if (mouseX>(centerX-37*squareSize) && mouseX<(centerX-35*squareSize) && mouseY>(centerY-1*squareSize) && mouseY<(centerY+35*squareSize)){
+    //side table
+    if (mouseX>(centerX-37*squareSize) && mouseX<(centerX-35*squareSize) && mouseY>(centerY-1*squareSize) && mouseY<(centerY+35*squareSize)){
 
         mouseYInRelationToTopOfSideTable = mouseY - (centerY - 1*squareSize);
         row = Math.floor(mouseYInRelationToTopOfSideTable/(2*squareSize));
@@ -279,19 +283,18 @@ function mouseClicked() {
         } else {
             birthArray[row % 9] = !birthArray[row % 9]
         }
-
-
-   }
+    }
 }
 
 function keyPressed(){
 
-    if (key == "Enter"){
-        if (autogame == true){ autogame = false; } else { autogame = true;}
+    if (key == "Enter"){ 
+        autogame = !autogame; 
+    } else {
+        autogame = false;
+        getNeighbors();
+        DeathAndBirth();
     }
-
-    getNeighbors();
-    DeathAndBirth();
 }
 
 function getNeighbors(){
