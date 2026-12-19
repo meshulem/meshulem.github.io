@@ -1,15 +1,24 @@
+//click to birth/kill cells
+//any key to go forward by one step
+//enter moves forward automatically
+
 function setup() {
    frameRate(60);
    createCanvas(window.innerWidth, window.innerHeight);
    textAlign(CENTER, CENTER);
 }
 
-var deathArray = [0, 1, 4, 5, 6, 7, 8]
-var birthArray = [3]
+var surviveArray =[false, false, true, true, false, false, false, false, false] //so only 2 and 3 survive
+var birthArray = [false, false, false, true, false, false, false, false, false] // so only 3 births
 
 //variables
 var gameStarted = false;
 var neighbors;
+
+var autogame = false;
+var autoTimer = 0;
+var timeToChange = 0.25;
+
 var size = Math.min(window.innerHeight,window.innerWidth);
 var centerX = window.innerWidth/2;
 var centerY = window.innerHeight/2;
@@ -175,8 +184,7 @@ function draw() {
    squareSize = size/80;
    var squareCornerX;
    var squareCornerY;
-   var squareCenterX;
-   var squareCenterY;
+
 
     //draws halo around board
    strokeWeight(size/35);
@@ -199,8 +207,6 @@ function draw() {
         //x and y values for key locations
         squareCornerX = centerX - 35 * squareSize + i * squareSize;
         squareCornerY = centerY + 35 * squareSize - (j+1) * squareSize;
-        squareCenterX = squareCornerX + (squareSize/2);
-        squareCenterY = squareCornerY - (squareSize/2);
 
         if (squares[j][i] == "l"){ 
             fill(255, 255, 255); 
@@ -212,6 +218,42 @@ function draw() {
 
      }
    }
+
+   if (autogame){
+        autoTimer = autoTimer + 1/frameRate();
+        if (autoTimer >= timeToChange){
+            autoTimer = 0;
+            getNeighbors();
+            DeathAndBirth();
+        }
+   }
+
+   for (var i = 0; i<18; i++){
+    
+        //x and y values for key locations
+        textCornerX = centerX - 37 * squareSize;
+        textCornerY = centerY - 1 * squareSize + 2* i * squareSize;
+        textCenterX = centerX - 36 * squareSize;
+        textCenterY = centerY - 1 * squareSize + (2 * i + 1) * squareSize;
+
+        if (i<9){ 
+            fill(235, 119, 66); 
+            array = surviveArray;
+        } else { 
+            fill(105, 219, 64); 
+            array = birthArray;
+        }
+
+        square(textCornerX,textCornerY,2*squareSize);
+
+        if (array[i % 9]){
+            fill(0, 0, 0); 
+        } else {
+            fill(215, 217, 215); 
+        }
+        text(i % 9, textCenterX, textCenterY);
+   }
+
 }
 
 function mouseClicked() {
@@ -226,9 +268,28 @@ function mouseClicked() {
 
         if (squares[row][column] == "l"){ squares[row][column] ="d"; } else { squares[row][column] = "l"; }
    }
+
+   if (mouseX>(centerX-37*squareSize) && mouseX<(centerX-35*squareSize) && mouseY>(centerY-1*squareSize) && mouseY<(centerY+35*squareSize)){
+
+        mouseYInRelationToTopOfSideTable = mouseY - (centerY - 1*squareSize);
+        row = Math.floor(mouseYInRelationToTopOfSideTable/(2*squareSize));
+
+        if (row <= 8){
+            surviveArray[row] = !surviveArray[row]
+        } else {
+            birthArray[row % 9] = !birthArray[row % 9]
+        }
+
+
+   }
 }
 
 function keyPressed(){
+
+    if (key == "Enter"){
+        if (autogame == true){ autogame = false; } else { autogame = true;}
+    }
+
     getNeighbors();
     DeathAndBirth();
 }
@@ -264,9 +325,9 @@ function DeathAndBirth(){
     for (var j = 0; j<70; j++) {//rows
      for (var i = 0; i<70; i++) {//columns
 
-        if (squares[j][i] == "l" && deathArray.includes(neighborsArray[j][i])){
+        if (squares[j][i] == "l" && !surviveArray[neighborsArray[j][i]]){
             squares[j][i] = "d";
-        } else if (squares[j][i] == "d" && birthArray.includes(neighborsArray[j][i])){
+        } else if (squares[j][i] == "d" && birthArray[neighborsArray[j][i]]){
             squares[j][i] = "l";
         }  
      }
