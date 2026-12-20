@@ -17,8 +17,8 @@ var size = Math.min(window.innerHeight,window.innerWidth);
 var squareCornerX;
 var squareCornerY;
 var isPieceInMotion = false;
-var w; //columns in boxes
-var q; //rows in boxes
+var w; //columns in squares
+var q; //rows in squares
 var piece;
 var initialColumn = 3;
 var initialRow = 0;
@@ -28,7 +28,12 @@ var previousColumn = initialColumn;
 var currentColumn = initialColumn;
 var fallTimer = 0;
 var moveTimer = 0;
-var timeToFall = 0.6;
+
+var initialTimeToFall = 0.5;
+var timeToFallBasedOnScore = initialTimeToFall;
+var timeToFall;
+var minimumTimeToFall = 0.1;
+
 var timeToMove = 0.08;
 var outlineRowsDown = 0;
 var outlineRowCounter = 0;
@@ -43,10 +48,14 @@ var gamePaused = false;
 var fullLines = false;
 var fullLineTimer = 0;
 var TimeOfFullLines = 0.15;
+var currentScore = 0;
+var highScore = 0;
+var currentLevel = 1;
+var string;
 
 const colors = ["black","cyan", "red","yellow","purple","green","blue","orange","grey", "white"];
 
-const boxes = [
+const squares = [
    [colors[0],colors[0],colors[0],colors[0],colors[0],colors[0],colors[0],colors[0],colors[0],colors[0],colors[8],colors[8],colors[8],colors[8],colors[8],colors[8]],
    [colors[0],colors[0],colors[0],colors[0],colors[0],colors[0],colors[0],colors[0],colors[0],colors[0],colors[8],colors[8],colors[8],colors[8],colors[8],colors[8]],
    [colors[0],colors[0],colors[0],colors[0],colors[0],colors[0],colors[0],colors[0],colors[0],colors[0],colors[8],colors[8],colors[8],colors[8],colors[8],colors[8]],
@@ -141,19 +150,19 @@ function draw() {
 
         //increases time to fall if moving sideways
         if(keyIsDown(RIGHT_ARROW) || keyIsDown(LEFT_ARROW)){
-            timeToFall = 1.5;
+            timeToFall = 2.5*timeToFallBasedOnScore;
         } else {
-            timeToFall = 0.6;
+            timeToFall = timeToFallBasedOnScore;
         }
 
         //decreases time if pressing down and not very close
         if(keyIsDown(DOWN_ARROW)){
-            timeToFall = 0.06;
+            timeToFall = timeToFallBasedOnScore/10;
         }
 
         //kyote time
         if(outlineRowCounter === 0 && (keyIsDown(DOWN_ARROW) || keyIsDown(UP_ARROW) || keyIsDown(RIGHT_ARROW) || keyIsDown(LEFT_ARROW))){
-            timeToFall = 2.5;
+            timeToFall = 4.15*timeToFallBasedOnScore;
         }
 
 
@@ -223,17 +232,18 @@ function draw() {
                     w=j;
                     q=i+11;
 
-                    boxes[w][q] = colors[8];
+                    squares[w][q] = colors[8];
                 }
             }
 
             //makes full lines gold for brief moment
-            for (var j = 0; j<20; j++) {//rows in boxes
-                if (boxes[j].slice(0, 10).every((x) => x != colors[0])){ //if the first 10 boxes of this row are all full, 
+            for (var j = 0; j<20; j++) {//rows in squares
+                if (squares[j].slice(0, 10).every((x) => x != colors[0])){ //if the first 10 squares of this row are all full, 
                     for (var i = 0; i<10; i++) {//columns in pieces
-                        boxes[j][i] = colors[9];
+                        squares[j][i] = colors[9];
                     }
                     fullLines = true;
+                    
                 }
             }
 
@@ -247,7 +257,7 @@ function draw() {
                     piece = comingUp[0];
 
                     if (pieces[piece][j][i] != colors[0]){//if piece is not empty
-                        boxes[w][q] = pieces[piece][j][i]; //fills in square
+                        squares[w][q] = pieces[piece][j][i]; //fills in square
                     }
 
                     //coming up second
@@ -257,7 +267,7 @@ function draw() {
                     piece = comingUp[1];
 
                     if (pieces[piece][j][i] != colors[0]){//if piece is not empty
-                        boxes[w][q] = pieces[piece][j][i]; //fills in square
+                        squares[w][q] = pieces[piece][j][i]; //fills in square
                     }
 
                     //coming up third
@@ -267,7 +277,7 @@ function draw() {
                     piece = comingUp[2];
 
                     if (pieces[piece][j][i] != colors[0]){//if piece is not empty
-                        boxes[w][q] = pieces[piece][j][i]; //fills in square
+                        squares[w][q] = pieces[piece][j][i]; //fills in square
                     }
 
                     //hold
@@ -277,7 +287,7 @@ function draw() {
                     piece = hold;
 
                     if (pieces[piece][j][i] != colors[0]){//if piece is not empty
-                        boxes[w][q] = pieces[piece][j][i]; //fills in square
+                        squares[w][q] = pieces[piece][j][i]; //fills in square
                     }
 
                     //piece on board
@@ -288,10 +298,10 @@ function draw() {
 
                     if (pieces[piece][j][i] != colors[0]){//if piece is not empty
                         
-                        if (boxes[w][q] != colors[0]){
+                        if (squares[w][q] != colors[0]){
                            gameOver = true;
                         }
-                        boxes[w][q] = pieces[piece][j][i]; //fills in square
+                        squares[w][q] = pieces[piece][j][i]; //fills in square
                     }
                 }
             }
@@ -306,7 +316,7 @@ function draw() {
             if(i>9){stroke("black");}
             for (var j = 0; j<20; j++) {
                 //color of square
-                fill(boxes[j][i]);
+                fill(squares[j][i]);
 
                 //x and y values for key locations
                 squareCornerX = centerX - 8 * squareSize + i * squareSize;
@@ -340,7 +350,7 @@ function draw() {
 
                 outlineRowCounter = 0;
 
-                while(w<20 && boxes[w][q] === colors[0]){ //while counter can go downward
+                while(w<20 && squares[w][q] === colors[0]){ //while counter can go downward
                     w++;
                     outlineRowCounter++;
                 }
@@ -371,21 +381,49 @@ function draw() {
             fullLineTimer = 0;
             fullLines = false;
 
-            //clear full lines (but takes out piece in motion so taht it does not drop)
+            //clear full lines (but takes out piece in motion so that it does not drop)
+            fullLinesCount = 0;
             currentPiece("clear", currentRotation);
-            for (var j = 0; j<20; j++) {//rows in boxes
-                if (boxes[j].slice(0, 10).every((x) => x != colors[0])){ //if the first 10 boxes of this row are all full,
+            for (var j = 0; j<20; j++) {//rows in squares
+                if (squares[j].slice(0, 10).every((x) => x != colors[0])){ //if the first 10 squares of this row are all full,
+                    fullLinesCount++;
                     for (var w = j; w>0; w--) {//rows in pieces
                         for (var q = 0; q<10; q++) {//columns in pieces
-                            boxes[w][q] = boxes[w-1][q];
+                            squares[w][q] = squares[w-1][q];
                         }
                     }
                 }
             }
             currentPiece("reinstate", currentRotation);
 
+            currentScore = currentScore + 400*fullLinesCount + 1200*(fullLinesCount >= 3) + 1200*(fullLinesCount == 4); //1 line = 100, 2 lines = 200, 3 lines = 2400, 4 lines = 3000
+
+            if (currentScore > highScore){ highScore = currentScore;}
+
+            currentLevel = 1 + Math.floor(currentScore/10000);
+
+            timeToFallBasedOnScore = Math.max(minimumTimeToFall, initialTimeToFall - (initialTimeToFall/3) * (currentLevel >= 2) - (initialTimeToFall/4) * (currentLevel >= 3) - (initialTimeToFall/6) * (Math.max(0, currentLevel - 3)))
+
         }
     }
+
+    //draw scores
+    fill(0, 255, 0);
+    stroke(100, 160, 100);
+    strokeWeight(size/300);
+    textFont('Courier New', squareSize*0.7);
+    textCenterX = centerX -  (squares[0].length/2 + 2.65) * squareSize;
+    textCenterY = centerY + (squares.length/4 + 2.5) * squareSize;
+    string = currentLevel.toString().padStart(2, "0");
+    text("Level:    " + string, textCenterX, textCenterY);
+    textCenterX = centerX -  (squares[0].length/2 + 2.65) * squareSize;
+    textCenterY = centerY + (squares.length/4 + 3.5) * squareSize;
+    string = currentScore.toString().padStart(5, "0");
+    text("Score: " + string, textCenterX, textCenterY);
+    textCenterX = centerX -  (squares[0].length/2 + 2.65) * squareSize;
+    textCenterY = centerY + (squares.length/4 + 4.5) * squareSize;
+    string = highScore.toString().padStart(5, "0");
+    text("High:  " + string, textCenterX, textCenterY);
 }
 
 function keyPressed(){
@@ -439,7 +477,7 @@ function currentPiece(action, rotation){
                 q = i+currentColumn;
 
                 if (pieces[piece][j][i+rotation*degreeToColumnOffset] != colors[0]){//if piece is not empty
-                    boxes[w][q] = colors[0]; //empties in square
+                    squares[w][q] = colors[0]; //empties in square
                 }
             }
         }
@@ -452,7 +490,7 @@ function currentPiece(action, rotation){
                 q = i+currentColumn;
 
                 if (pieces[piece][j][i+rotation*degreeToColumnOffset] != colors[0]){//if piece is not empty
-                    boxes[w][q] = pieces[piece][j][i+currentRotation*degreeToColumnOffset]; //fills in square
+                    squares[w][q] = pieces[piece][j][i+currentRotation*degreeToColumnOffset]; //fills in square
                 }
                 
             }
@@ -470,7 +508,7 @@ function checkIfMoveIsPossible(x,y){
 
             if (pieces[piece][j][i+currentRotation*degreeToColumnOffset] != colors[0]){//if piece to be placed is not empty
 
-                if(q<0 || q>9 || w>19 || boxes[w][q] != colors[0]){
+                if(q<0 || q>9 || w>19 || squares[w][q] != colors[0]){
                     if(x === y){
                         return false;
                     } else {
@@ -498,7 +536,7 @@ function checkIfMoveIsPossible(x,y){
 
                             if (pieces[piece][j][i+currentRotation*degreeToColumnOffset] != colors[0]){//if piece to be placed is not empty
 
-                                if(q<0 || q>9 || w>19 || boxes[w][q] != colors[0]){
+                                if(q<0 || q>9 || w>19 || squares[w][q] != colors[0]){
                                     moveIsPossible = false;
                                     break;
                                 }
@@ -520,13 +558,16 @@ function checkIfMoveIsPossible(x,y){
     return true;
 }
 
-function doubleClicked(){
+function mouseClicked(){
     if (gameOver) {
         gameOver = false;
-        for (var j = 0; j<20; j++) { for (var i = 0; i<10; i++) {boxes[j][i] = colors[0];}}
+        for (var j = 0; j<20; j++) { for (var i = 0; i<10; i++) {squares[j][i] = colors[0];}}
         comingUp = [Math.round(0.5+Math.random()*7), Math.round(0.5+Math.random()*7), Math.round(0.5+Math.random()*7)];
         hold = 0;
         pieceInMotion = Math.round(0.5+Math.random()*7);
+        currentScore = 0;
+        currentLevel = 1;
+
     } 
     else if (!gamePaused){gamePaused = true;} 
     else if (gamePaused) {gamePaused = false;}
