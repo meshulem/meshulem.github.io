@@ -36,7 +36,7 @@ var appleSpaceFound;
 
 var squares = getInitialPosition();
 
-var squareSize = size/(2*squares.length);
+var squareSize = size/(1.5*squares.length);
 
 var snake = [
     [8, 2],
@@ -56,7 +56,7 @@ function draw() {
    centerX = window.innerWidth/2;
    centerY = window.innerHeight/2;
    size = Math.min(window.innerHeight,window.innerWidth);
-   squareSize = size/(2*squares.length);
+   squareSize = size/(1.5*squares.length);
 
    kyoteTime = Math.min(0.05 + 0.001*currentScore, 0.08);
 
