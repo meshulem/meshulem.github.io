@@ -10,9 +10,15 @@ var currentScore = 0;
 var highScore = 0;
 
 var direction = "right";
+var previousDirection = direction;
 var moveTimer = 0;
-var timeToMove = 0.1;
-var kyoteTime = 0.05;
+var timeToMove = 0.13;
+var kyoteTime = timeToMove * 0.6;
+
+var timebetweenClicks = 0;
+var tic;
+var toc;
+var moveTwice = false;
 
 var size = Math.min(window.innerHeight,window.innerWidth);
 var centerX = window.innerWidth/2;
@@ -78,7 +84,6 @@ function draw() {
    }
 
    //draws board
-   strokeWeight(size/750);
    stroke(32, 126, 214);
    for (var j = 0; j<squares.length; j++) {//rows
      for (var i = 0; i<squares.length; i++) {//columns
@@ -89,12 +94,20 @@ function draw() {
 
         if (squares[j][i] == "s"){ 
             fill(10, 255, 20); 
+            strokeWeight(size/750);
         } else if (squares[j][i] == "a") { 
             fill(255, 5, 15); 
+            strokeWeight(size/750);
         } else if (squares[j][i] == "w") { 
-            fill(230, 230, 255); 
+            if (gameState != "over"){
+                fill(230, 230, 235); 
+            } else {
+                fill(240, 10, 30); 
+            }
+            strokeWeight(0);
         } else {
             fill(0, 1, 7); 
+            strokeWeight(size/750);
         }
 
         square(squareCornerX,squareCornerY,squareSize);
@@ -118,13 +131,24 @@ function draw() {
         moveTimer = moveTimer + 1/frameRate();
         if (moveTimer >= timeToMove){
             moveTimer = 0;
-            Move();
-        }
+            if (moveTwice && previousDirection != direction){
+                Move(previousDirection);
+                previousDirection = direction;
+                moveTwice = false;
+            }
+            Move(direction);
+        } 
    } else if (gameState == "kyote"){
         moveTimer = moveTimer + 1/frameRate();
         if (moveTimer >= kyoteTime){
             moveTimer = 0;
-            Move();
+            if (moveTwice && previousDirection != direction){
+                Move(previousDirection);
+                previousDirection = direction;
+                moveTwice = false;
+            }
+            Move(direction);
+            
         }
    }
 }
@@ -132,6 +156,20 @@ function draw() {
 function keyPressed(){
 
     if (["w", "a", "s", "d", "ArrowUp", "ArrowLeft", "ArrowDown", "ArrowRight"].includes(key)){
+
+        try{
+            toc = Date.now();
+            timebetweenClicks = toc - tic;
+        } catch {
+            //first move so no tic
+        }
+        
+        if (timebetweenClicks < timeToMove){
+            moveTwice = true;
+            timebetweenClicks = timeToMove;
+        }
+
+        previousDirection = direction;
 
         switch (true) {
             case (key == "w" || key == "ArrowUp"):
@@ -144,20 +182,22 @@ function keyPressed(){
                 direction = "down";
                 break;
             case (key == "d" || key == "ArrowRight"):
-                direction= "right";
+                direction = "right";
                 break;
         }
 
         if (gameState == "start"){gameState = "now";}
+
+        tic = Date.now();
     }
 }
 
-function Move(){
+function Move(directionToMove){
 
     snakeHeadRow = snake[snake.length - 1][0];
     snakeHeadColumn = snake[snake.length - 1][1];
 
-    switch (direction) {
+    switch (directionToMove) {
         case "up":
             moveRow = 1;
             moveColumn = 0;
