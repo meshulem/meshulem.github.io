@@ -329,6 +329,7 @@ function draw() {
         }
 
         //adding the outline of piece
+        
         strokeWeight(size/700);
         piece = pieceInMotion;
         let colorVar = color(colors[piece]);
@@ -400,7 +401,7 @@ function draw() {
             }
             currentPiece("reinstate", currentRotation);
 
-            currentScore = currentScore + 400*fullLinesCount + 1200*(fullLinesCount >= 3) + 1200*(fullLinesCount == 4); //1 line = 100, 2 lines = 200, 3 lines = 2400, 4 lines = 3000
+            currentScore = currentScore + 400*fullLinesCount + 400*(fullLinesCount >= 3) + 1000*(fullLinesCount == 4); //1 line = 400, 2 lines = 800, 3 lines = 1600, 4 lines = 3000
 
             if (currentScore > highScore){ highScore = currentScore;}
 
