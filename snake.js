@@ -120,10 +120,12 @@ function draw() {
    textFont('Courier New', squareSize*0.75);
    textCenterX = centerX -  (squares.length/2 + 2.2) * squareSize;
    textCenterY = centerY + (squares.length/4 + 2.8) * squareSize;
-   text("Score: " + currentScore, textCenterX, textCenterY);
+   string = currentScore.toString().padStart(2);
+   text("Score: " + string, textCenterX, textCenterY);
    textCenterX = centerX -  (squares.length/2 + 2.2) * squareSize;
    textCenterY = centerY + (squares.length/4 + 3.8) * squareSize;
-   text("High:  " + highScore, textCenterX, textCenterY);
+   string = highScore.toString().padStart(2);
+   text("High:  " + string, textCenterX, textCenterY);
 
    if (gameState == "now" || gameState == "kyote"){
 
