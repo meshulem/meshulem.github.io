@@ -9,16 +9,12 @@ var gameState = "start"; //can be "start", "now", "kyote", and "over"
 var currentScore = 0;
 var highScore = 0;
 
-var direction = "right";
-var previousDirection = direction;
+var directions = [];
+var directionMoved = "right";
 var moveTimer = 0;
 var timeToMove = 0.13;
 var kyoteTime = timeToMove * 0.6;
-
-var timebetweenClicks = 0;
-var tic;
-var toc;
-var moveTwice = false;
+var timeToUse;
 
 var size = Math.min(window.innerHeight,window.innerWidth);
 var centerX = window.innerWidth/2;
@@ -39,6 +35,8 @@ var previousMoveAngle = 0;
 var appleRow = 8;
 var appleColumn = 13;
 var appleSpaceFound;
+
+var string;
 
 var squares = getInitialPosition();
 
@@ -127,29 +125,21 @@ function draw() {
    textCenterY = centerY + (squares.length/4 + 3.8) * squareSize;
    text("High:  " + highScore, textCenterX, textCenterY);
 
-   if (gameState == "now"){
+   if (gameState == "now" || gameState == "kyote"){
+
+        if (gameState == "now" ) { timeToUse = timeToMove; } else { timeToUse = kyoteTime; }
+
         moveTimer = moveTimer + 1/frameRate();
-        if (moveTimer >= timeToMove){
+        if (moveTimer >= timeToUse){
             moveTimer = 0;
-            if (moveTwice && previousDirection != direction){
-                Move(previousDirection);
-                previousDirection = direction;
-                moveTwice = false;
+
+            if (directions.length != 0){
+                directionMoved = directions.shift();
             }
-            Move(direction);
+
+            Move(directionMoved);
+                
         } 
-   } else if (gameState == "kyote"){
-        moveTimer = moveTimer + 1/frameRate();
-        if (moveTimer >= kyoteTime){
-            moveTimer = 0;
-            if (moveTwice && previousDirection != direction){
-                Move(previousDirection);
-                previousDirection = direction;
-                moveTwice = false;
-            }
-            Move(direction);
-            
-        }
    }
 }
 
@@ -157,38 +147,24 @@ function keyPressed(){
 
     if (["w", "a", "s", "d", "ArrowUp", "ArrowLeft", "ArrowDown", "ArrowRight"].includes(key)){
 
-        try{
-            toc = Date.now();
-            timebetweenClicks = toc - tic;
-        } catch {
-            //first move so no tic
-        }
-        
-        if (timebetweenClicks < timeToMove){
-            moveTwice = true;
-            timebetweenClicks = timeToMove;
-        }
-
-        previousDirection = direction;
+        if (gameState == "start"){gameState = "now";}
 
         switch (true) {
             case (key == "w" || key == "ArrowUp"):
-                direction = "up";
+                directions.push("up");
                 break;
             case (key == "a" || key == "ArrowLeft"):
-                direction = "left";
+                directions.push("left");
                 break;
             case (key == "s" || key == "ArrowDown"):
-                direction = "down";
+                directions.push("down");
                 break;
             case (key == "d" || key == "ArrowRight"):
-                direction = "right";
+                directions.push("right");
                 break;
         }
 
-        if (gameState == "start"){gameState = "now";}
-
-        tic = Date.now();
+        if (directions.length > 2) { directions.shift(); }
     }
 }
 
@@ -313,4 +289,5 @@ function mouseClicked(){
     appleColumn = 13;
     snake = [[8, 2],[8, 3],[8, 4],[8, 5]];
     currentScore = 0;
+    directions = [];
 }
