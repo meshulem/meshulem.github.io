@@ -560,7 +560,8 @@ function doubleClicked(){
         hold = 0;
         pieceInMotion = Math.round(0.5+Math.random()*7);
         currentScore = 0;
-        currentLevel = 1;
+        currentLevel = 0;
+        timeToFallBasedOnScore = initialTimeToFall;
 
     } 
     else if (!gamePaused){gamePaused = true;} 
