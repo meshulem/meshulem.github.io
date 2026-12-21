@@ -1,3 +1,5 @@
+//shift/e = fast drop, '/'/q = hold, arrows/wasd = turning
+
 //add checker for if can moe left or right
 
 function setup() {
@@ -50,8 +52,10 @@ var fullLineTimer = 0;
 var TimeOfFullLines = 0.15;
 var currentScore = 0;
 var highScore = 0;
-var currentLevel = 1;
+var currentLevel = 0;
 var string;
+var colorVar;
+var transparentColor;
 
 const colors = ["black","cyan", "red","yellow","purple","green","blue","orange","grey", "white"];
 
@@ -146,38 +150,36 @@ function draw() {
         fallTimer = fallTimer + 1/frameRate();
         moveTimer = moveTimer + 1/frameRate();
 
-
-
         //increases time to fall if moving sideways
-        if(keyIsDown(RIGHT_ARROW) || keyIsDown(LEFT_ARROW)){
+        if(keyIsDown(RIGHT_ARROW) || keyIsDown(LEFT_ARROW) || keyIsDown('D'.charCodeAt(0)) || keyIsDown('A'.charCodeAt(0))){
             timeToFall = 2.5*timeToFallBasedOnScore;
         } else {
             timeToFall = timeToFallBasedOnScore;
         }
 
         //decreases time if pressing down and not very close
-        if(keyIsDown(DOWN_ARROW)){
+        if(keyIsDown(DOWN_ARROW) || keyIsDown('S'.charCodeAt(0))){
             timeToFall = timeToFallBasedOnScore/10;
         }
 
         //kyote time
-        if(outlineRowCounter === 0 && (keyIsDown(DOWN_ARROW) || keyIsDown(UP_ARROW) || keyIsDown(RIGHT_ARROW) || keyIsDown(LEFT_ARROW))){
+        if(outlineRowCounter === 0 && (keyIsDown(DOWN_ARROW) || keyIsDown(UP_ARROW) || keyIsDown(RIGHT_ARROW) || keyIsDown(LEFT_ARROW) || keyIsDown('S'.charCodeAt(0)) || keyIsDown('W'.charCodeAt(0)) || keyIsDown('D'.charCodeAt(0)) || keyIsDown('A'.charCodeAt(0)))){
             timeToFall = 4.15*timeToFallBasedOnScore;
         }
 
 
         //place pieces: coming up, hold, and on the board
         if (isPieceInMotion){
-            if (fallTimer >= timeToFall || (moveTimer >= timeToMove && (keyIsDown(RIGHT_ARROW) || keyIsDown(LEFT_ARROW))) || previousRotation != currentRotation){ //if piece in motion needs to fall, move, or rotate
+            if (fallTimer >= timeToFall || (moveTimer >= timeToMove && (keyIsDown(RIGHT_ARROW) || keyIsDown(LEFT_ARROW) || keyIsDown('D'.charCodeAt(0)) || keyIsDown('A'.charCodeAt(0)))) || previousRotation != currentRotation){ //if piece in motion needs to fall, move, or rotate
                 
                 currentPiece("clear", previousRotation);
 
-                if (keyIsDown(RIGHT_ARROW) && moveTimer >= timeToMove){
+                if ((keyIsDown(RIGHT_ARROW) || keyIsDown('D'.charCodeAt(0))) && moveTimer >= timeToMove){
                     moveTimer = 0;
                     currentColumn = currentColumn + 1;
                 }
 
-                if (keyIsDown(LEFT_ARROW) && moveTimer >= timeToMove){
+                if ((keyIsDown(LEFT_ARROW) || keyIsDown('A'.charCodeAt(0))) && moveTimer >= timeToMove){
                     moveTimer = 0;
                     currentColumn = currentColumn - 1;
                 }
@@ -327,10 +329,12 @@ function draw() {
         }
 
         //adding the outline of piece
-        strokeWeight(size/325);
+        strokeWeight(size/700);
         piece = pieceInMotion;
-        stroke(colors[piece]);
-        fill(0,0,0,0);
+        let colorVar = color(colors[piece]);
+        stroke(colorVar);
+        colorVar.setAlpha(120);
+        fill(colorVar);
 
         //finding how far down the outline has to be 
         outlineRowsDown = 100; //set a high number so that counter will be less
@@ -400,17 +404,18 @@ function draw() {
 
             if (currentScore > highScore){ highScore = currentScore;}
 
-            currentLevel = 1 + Math.floor(currentScore/10000);
+            currentLevel = Math.floor(currentScore/10000);
 
-            timeToFallBasedOnScore = Math.max(minimumTimeToFall, initialTimeToFall - (initialTimeToFall/3) * (currentLevel >= 2) - (initialTimeToFall/4) * (currentLevel >= 3) - (initialTimeToFall/6) * (Math.max(0, currentLevel - 3)))
+            timeToFallBasedOnScore = Math.max(minimumTimeToFall, initialTimeToFall - (initialTimeToFall/3) * (currentLevel >= 1) - (initialTimeToFall/4) * (currentLevel >= 2) - (initialTimeToFall/6) * (Math.max(0, currentLevel - 2)))
 
         }
     }
 
-    //draw scores
+    //draw scores (and line)
     fill(0, 255, 0);
     stroke(100, 160, 100);
     strokeWeight(size/300);
+    line(centerX - (squares[0].length/2) * squareSize, centerY - (squares.length/2) * squareSize + 4 * squareSize, centerX  + (squares[0].length/2 - 6) * squareSize, centerY - (squares.length/2) * squareSize + 4 * squareSize );
     textFont('Courier New', squareSize*0.7);
     textCenterX = centerX -  (squares[0].length/2 + 2.65) * squareSize;
     textCenterY = centerY + (squares.length/4 + 2.5) * squareSize;
@@ -427,22 +432,11 @@ function draw() {
 }
 
 function keyPressed(){
-    if (key === "ArrowUp") {
+    if (key === "ArrowUp" || key === "w") {
         currentRotation = (currentRotation + 90) % 360; //adds 90 degrees but goes back to 0 if reaches 360
     }
 
-    /*
-    if (key === "ArrowDown"){
-        currentRotation = (currentRotation - 90) % 360; //adds 90 degrees but goes back to 0 if reaches 360
-
-        //changes -90 to 270, for example
-        if (currentRotation < 0){
-            currentRotation = 360 + currentRotation; 
-        }
-    }
-    */
-
-    if (key === "/"){//hold
+    if (key === "/" || key === "q"){//hold
 
         currentPiece("clear", currentRotation);
         
@@ -458,7 +452,7 @@ function keyPressed(){
         isPieceInMotion = false;
     }
 
-    if (key === "Shift"){ //hard drop
+    if (key === "Shift" || key === "e"){ //hard drop
         currentPiece("clear", currentRotation);
         currentRow = currentRow + outlineRowsDown;
         outlineRowsDown = 0; //neccerary for how falling works
