@@ -1,4 +1,4 @@
-//shift/e = fast drop, '/'/q = hold, arrows/wasd = turning
+//shift/e = fast drop, '/'/q = hold, arrows/wasd = turning, double cloick to pause or restart
 
 //add checker for if can moe left or right
 
@@ -552,7 +552,7 @@ function checkIfMoveIsPossible(x,y){
     return true;
 }
 
-function mouseClicked(){
+function doubleClicked(){
     if (gameOver) {
         gameOver = false;
         for (var j = 0; j<20; j++) { for (var i = 0; i<10; i++) {squares[j][i] = colors[0];}}
