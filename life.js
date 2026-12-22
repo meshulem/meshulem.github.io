@@ -229,6 +229,9 @@ function draw() {
    }
 
    for (var i = 0; i<18; i++){
+
+        strokeWeight(size/750);
+        stroke(32, 126, 214);
     
         //x and y values for key locations
         textCornerX = centerX - 37 * squareSize;
@@ -247,9 +250,12 @@ function draw() {
         square(textCornerX,textCornerY,2*squareSize);
 
         if (array[i % 9]){
-            fill(0, 0, 0); 
+            fill(255, 255, 255); 
+            stroke(255, 255, 255);
+            strokeWeight(size/600);
         } else {
-            fill(215, 217, 215); 
+            fill(215, 217, 215, 150); 
+            stroke(215, 217, 215, 150);
         }
         text(i % 9, textCenterX, textCenterY);
    }

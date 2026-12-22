@@ -4,6 +4,8 @@ function setup() {
    textAlign(CENTER, CENTER);
 }
 
+var movesAllowedInARow = 2; // more moves mean more delay is possible, but also more dexterity and complexity. 2 is a good balance.
+
 
 var gameState = "start"; //can be "start", "now", "kyote", and "over"
 var currentScore = 0;
@@ -92,7 +94,7 @@ function draw() {
 
         if (squares[j][i] == "s"){ 
             fill(10, 255, 20); 
-            strokeWeight(size/750);
+            strokeWeight(0);
         } else if (squares[j][i] == "a") { 
             fill(255, 5, 15); 
             strokeWeight(size/750);
@@ -149,7 +151,7 @@ function keyPressed(){
 
     if (["w", "a", "s", "d", "ArrowUp", "ArrowLeft", "ArrowDown", "ArrowRight"].includes(key)){
 
-        if (gameState == "start"){gameState = "now";}
+        if (gameState == "start"){ gameState = "now"; }
 
         switch (true) {
             case (key == "w" || key == "ArrowUp"):
@@ -166,7 +168,7 @@ function keyPressed(){
                 break;
         }
 
-        if (directions.length > 2) { directions.shift(); }
+        if (directions.length > movesAllowedInARow) { directions.shift(); }
     }
 }
 
