@@ -200,6 +200,18 @@ function Move(directionToMove){
             break;
     }
 
+
+    if (previousMoveAngle != moveAngle){
+        try{
+            if (Math.random()*2>1)
+            var snakeMove = new Audio('snakeMove.mp3'); 
+            snakeMove.volume = 0.1; 
+            snakeMove.play();
+        } catch{
+            //
+        }
+    }
+
     if (Math.abs(previousMoveAngle - moveAngle) == 180){
         moveRow = previousMoveRow;
         moveColumn = previousMoveColumn;
@@ -223,6 +235,15 @@ function Move(directionToMove){
     }
         
     if (spaceToGo == "a"){
+
+        try{
+            var snakeBite = new Audio('snakeBite.mp3'); 
+            snakeBite.play();
+        } catch{
+            //
+        }
+        
+
 
         squares[appleRow][appleColumn] = "s";
         snake.push([appleRow, appleColumn]);
