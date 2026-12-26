@@ -235,16 +235,16 @@ function draw() {
     
         //x and y values for key locations
         textCornerX = centerX - 37 * squareSize;
-        textCornerY = centerY - 1 * squareSize + 2* i * squareSize;
+        textCornerY = centerY - 1 * squareSize + 2 * i * squareSize;
         textCenterX = centerX - 36 * squareSize;
         textCenterY = centerY - 1 * squareSize + (2 * i + 1) * squareSize;
 
         if (i<9){ 
             fill(235, 119, 66); 
-            array = surviveArray;
+            array = birthArray;
         } else { 
             fill(105, 219, 64); 
-            array = birthArray;
+            array = surviveArray;
         }
 
         square(textCornerX,textCornerY,2*squareSize);
@@ -260,6 +260,13 @@ function draw() {
         text(i % 9, textCenterX, textCenterY);
    }
 
+   //draw info button
+   textCenterX =             3 * squareSize;
+   textCenterY = 2 * centerY - 2 * squareSize;
+   fill(255, 255, 255, 100);
+   stroke(255,255,255, 100); 
+   strokeWeight(size/500);
+   text("Info", textCenterX, textCenterY);
 }
 
 function mouseClicked() {
@@ -285,11 +292,17 @@ function mouseClicked() {
         row = Math.floor(mouseYInRelationToTopOfSideTable/(2*squareSize));
 
         if (row <= 8){
-            surviveArray[row] = !surviveArray[row]
+            birthArray[row] = !birthArray[row];
         } else {
-            birthArray[row % 9] = !birthArray[row % 9]
+            surviveArray[row % 9] = !surviveArray[row % 9];
         }
     }
+
+    //info button
+    if (mouseX < (6*squareSize) & mouseY > (2*centerY - 4*squareSize)){
+        alert("This is John Conway's Game of Life!\n\nClick any square to make it alive. Then press any key to move forward in time. Every time you move forward, certain rules apply as to which cells survive or even birth.\n\nIf out of the eight cells that surround any live cell, two or three or alive, it survives. If there are any less or any more, the cell dies. For a dead cell, it is birthed into existence if there are exactly three live cells around it.\n\nPress enter/return to automatically move forward in time.\n\n(Note: You can change when a live cell survives using the green numbers, and when a dead cell birthes using the red numbers.)");
+    }
+
 }
 
 function keyPressed(){
